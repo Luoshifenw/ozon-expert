@@ -7,6 +7,7 @@
 - 自动上架：API / XLS 上传、类目和类型选择、属性映射、商品卡审核、导入状态闭环。
 - 关键词优化：Ozon 搜索逻辑、搜索词分析、PDP 字段布局、广告搜索短语、否定词。
 - 运营诊断：无流量、无转化、广告亏损、上架失败、定价、物流、促销等常见问题。
+- 版本评测：用真实 Ozon 任务检查 Skill 是否输出可执行、平台适配的答案。
 
 ## Skill 结构
 
@@ -20,6 +21,12 @@ ozon-expert/
     ├── keyword_search.md
     ├── operations_playbook.md
     └── source_map.md
+
+evals/
+├── prompts.md
+├── rubric.md
+├── expected.md
+└── manual_run.md
 ```
 
 ## 设计原则
@@ -76,6 +83,19 @@ Skill 参考并优先使用 Ozon 官方公开资料，包括：
 - Promotion, fees, fulfillment, finance, and quality documentation
 
 详细链接见 `ozon-expert/references/source_map.md`。
+
+## 版本迭代
+
+当前迭代重点是 `v0.2`：建立评测集。
+
+评测文件：
+
+- `evals/prompts.md`：覆盖自动上架、关键词搜索、运营诊断、易变化事实和负触发的测试问题。
+- `evals/rubric.md`：按 Ozon 适配度、自动上架能力、关键词能力、诊断顺序、事实纪律、可执行性和触发准确性评分。
+- `evals/expected.md`：每个测试问题的期望回答要点。
+- `evals/manual_run.md`：手工跑测流程和失败分类。
+
+后续每次改 `ozon-expert/`，都应该先用评测集抽样验证，避免 Skill 变成泛泛的电商顾问。
 
 ## 后续可扩展方向
 
